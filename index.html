@@ -79,12 +79,12 @@
     .nav-custom-btn:hover { background-color: #f1f5f9; color: var(--accent-blue); }
     .nav-custom-btn.active { background-color: var(--sidebar-active-bg); color: var(--accent-blue); }
 
-    .sidebar-user-footer { border-top: 1px solid var(--border-color); padding-top: 15px; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .sidebar-user-footer { border-top: 1px solid var(--border-color); padding: 12px 0 18px 0; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .sidebar-user-info { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; }
     .user-avatar-small { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; border: 1px solid var(--accent-blue); flex-shrink: 0; }
-    .sidebar-user-text { min-width: 0; }
-    .sidebar-username { font-size: 0.85rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100px; }
-    .sidebar-userrole { font-size: 0.75rem; color: var(--text-muted); display: block; }
+    .sidebar-user-text { min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 1px; }
+    .sidebar-username { font-size: 0.85rem; font-weight: 700; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100px; line-height: 1.15; margin-top: -2px; }
+    .sidebar-userrole { font-size: 0.75rem; color: var(--text-muted); display: block; line-height: 1.15; }
     .btn-logout-sidebar { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; flex-shrink: 0; }
 
     .main-content { flex: 1; margin-left: 280px; padding: 14px 28px 0 28px; width: calc(100% - 280px); height: 100vh; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
