@@ -595,9 +595,9 @@
               localStorage.removeItem(REMEMBER_KEY);
             }
             launchApp();
-          } else {
-            showAuthAlert(res.message);
-          }
+         } else {
+  showAuthAlert(res && res.message ? res.message : "Login gagal: respons server tidak memuat pesan error.");
+}
         })
         .catch(function(err) {
           document.getElementById('btnLoginSubmit').innerText = "Masuk";
