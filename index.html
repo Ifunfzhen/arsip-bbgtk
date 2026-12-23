@@ -908,6 +908,19 @@
         .replace(/'/g, "&#039;");
     }
 
+    function formatTanggalId(val) {
+      if (!val) return "-";
+      const str = String(val).trim();
+      const match = str.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (match) {
+        const dd = match[3].padStart(2, "0");
+        const mm = match[2].padStart(2, "0");
+        const yyyy = match[1];
+        return `${dd}-${mm}-${yyyy}`;
+      }
+      return str;
+    }
+
     function renderTabelServerSide(dataList, page) {
       const tbody = document.getElementById("tabelFolder");
 
@@ -955,7 +968,7 @@
           <td><span class="text-path" title="${escapeHtml(row.path || '')}">${escapeHtml(row.path || '-')}</span></td>
           <td><span class="badge bg-light text-dark border px-2 py-1">${escapeHtml(row.tahun)}</span></td>
           <td><span class="fw-semibold text-dark">${escapeHtml(row.bulan)}</span></td>
-          <td><span class="text-dark">${escapeHtml(row.tanggal)}</span></td>
+          <td><span class="text-dark" style="white-space: nowrap;">${escapeHtml(formatTanggalId(row.tanggal))}</span></td>
           <td><a href="${escapeHtml(row.link || '#')}" target="_blank" rel="noopener" class="btn btn-link btn-sm fw-bold p-0 text-decoration-none">Buka ↗</a></td>
           <td>${dropdownHtml}</td>
           <td class="text-center">
