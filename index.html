@@ -87,10 +87,10 @@
     .sidebar-userrole { font-size: 0.75rem; color: var(--text-muted); display: block; }
     .btn-logout-sidebar { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; flex-shrink: 0; }
 
-    .main-content { flex: 1; margin-left: 280px; padding: 14px 28px; width: calc(100% - 280px); height: 100vh; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
-    .top-breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .main-content { flex: 1; margin-left: 280px; padding: 14px 28px 14px 28px; width: calc(100% - 280px); height: 100vh; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .top-breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     #tab-content-wrapper, .tab-pane-custom:not(.d-none) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-    .card-dashboard { background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px; padding: 16px 22px 12px 22px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .card-dashboard { background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px; padding: 16px 22px 14px 22px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; }
     
     .table-responsive { border: 1px solid var(--border-color); border-radius: 12px; background: #ffffff; overflow-x: auto; overflow-y: auto; flex: 1; min-height: 180px; max-height: none; width: 100%; -webkit-overflow-scrolling: touch; }
     .table { margin: 0; width: 100%; border-collapse: separate; border-spacing: 0; min-width: 900px; }
@@ -367,7 +367,7 @@
               </table>
             </div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 pt-2 border-top" style="flex-shrink: 0;">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-auto pt-3 border-top" style="flex-shrink: 0;">
               <div class="text-muted small" id="infoHalaman">Menampilkan 0 data</div>
               <div class="pagination-container justify-content-end" id="paginationWrapper"></div>
             </div>
