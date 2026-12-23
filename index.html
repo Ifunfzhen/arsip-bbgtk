@@ -1036,11 +1036,24 @@
       addBtn("Selanjutnya", halamanSekarang + 1, halamanSekarang >= totalHalaman, false);
     }
 
+    function normalizeSearchKeyword(raw) {
+      const trimmed = String(raw || "").trim();
+      const match = trimmed.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
+      if (match) {
+        const dd = match[1].padStart(2, "0");
+        const mm = match[2].padStart(2, "0");
+        const yyyy = match[3];
+        return `${yyyy}-${mm}-${dd}`;
+      }
+      return trimmed;
+    }
+
     function aksiCariID() {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(() => {
-        searchKeyword = document.getElementById("cariID").value.trim();
-        document.getElementById("btnHapusCari").classList.toggle("d-none", searchKeyword === "");
+        const rawVal = document.getElementById("cariID").value.trim();
+        searchKeyword = normalizeSearchKeyword(rawVal);
+        document.getElementById("btnHapusCari").classList.toggle("d-none", rawVal === "");
         muatHalaman2ServerSide(1);
       }, 300);
     }
