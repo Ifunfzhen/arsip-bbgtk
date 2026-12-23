@@ -554,11 +554,14 @@
     }
 
     function showAuthAlert(msg, isSuccess = false) {
-      const alertBox = document.getElementById('authAlert');
-      alertBox.className = "auth-alert " + (isSuccess ? "success" : "error");
-      alertBox.innerText = msg;
-      alertBox.style.display = "block";
-    }
+  const alertBox = document.getElementById('authAlert');
+  const safeMsg = (msg && String(msg).trim() !== "" && msg !== "undefined")
+    ? String(msg)
+    : (isSuccess ? "Proses berhasil." : "Terjadi kesalahan pada server. Cek izin akses atau deployment Apps Script.");
+  alertBox.className = "auth-alert " + (isSuccess ? "success" : "error");
+  alertBox.innerText = safeMsg;
+  alertBox.style.display = "block";
+}
 
     function hideAuthAlert() { document.getElementById('authAlert').style.display = "none"; }
 
