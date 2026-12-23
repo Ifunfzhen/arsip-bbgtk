@@ -68,8 +68,8 @@
     .btn-primary { background-color: var(--accent-blue); border-color: var(--accent-blue); border-radius: 10px; font-weight: 600; padding: 12px 20px; font-size: 0.95rem; width: 100%; color: white; border: none; cursor: pointer; transition: background 0.2s; }
     .btn-primary:hover { background-color: var(--accent-hover); }
 
-    .dashboard-container { display: flex; min-height: 100vh; width: 100%; }
-    .sidebar { width: 280px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; padding: 24px 16px; overflow-y: auto; }
+    .dashboard-container { display: flex; height: 100vh; min-height: 100vh; width: 100%; overflow: hidden; }
+    .sidebar { width: 280px; background-color: var(--sidebar-bg); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0; z-index: 100; padding: 20px 16px 14px 16px; overflow-y: auto; }
     .brand-logo-section { padding: 0 4px 20px 4px; border-bottom: 1px solid var(--border-color); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
     .logo-img-sidebar { width: 100%; max-width: 210px; height: auto; object-fit: contain; }
     
@@ -87,11 +87,12 @@
     .sidebar-userrole { font-size: 0.75rem; color: var(--text-muted); display: block; }
     .btn-logout-sidebar { background: #ef4444; color: white; border: none; padding: 6px 10px; border-radius: 8px; font-size: 0.75rem; font-weight: 600; cursor: pointer; flex-shrink: 0; }
 
-    .main-content { flex: 1; margin-left: 280px; padding: 20px 32px; width: calc(100% - 280px); min-width: 0; }
-    .top-breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-    .card-dashboard { background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px; padding: 20px 24px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); width: 100%; }
+    .main-content { flex: 1; margin-left: 280px; padding: 14px 28px; width: calc(100% - 280px); height: 100vh; min-width: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .top-breadcrumb { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    #tab-content-wrapper, .tab-pane-custom:not(.d-none) { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+    .card-dashboard { background: #ffffff; border: 1px solid var(--border-color); border-radius: 14px; padding: 16px 22px 12px 22px; box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05); width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; }
     
-    .table-responsive { border: 1px solid var(--border-color); border-radius: 12px; background: #ffffff; overflow-x: auto; overflow-y: auto; max-height: calc(100vh - 280px); min-height: 220px; width: 100%; -webkit-overflow-scrolling: touch; }
+    .table-responsive { border: 1px solid var(--border-color); border-radius: 12px; background: #ffffff; overflow-x: auto; overflow-y: auto; flex: 1; min-height: 180px; max-height: none; width: 100%; -webkit-overflow-scrolling: touch; }
     .table { margin: 0; width: 100%; border-collapse: separate; border-spacing: 0; min-width: 900px; }
     .table thead th { position: sticky; top: 0; z-index: 10; background-color: #f8fafc !important; color: #334155; font-weight: 600; font-size: 0.85rem; padding: 14px 12px; border-bottom: 2px solid var(--border-color); white-space: nowrap; vertical-align: middle; cursor: pointer; user-select: none; }
     .table thead th:hover { background-color: #f1f5f9 !important; color: var(--accent-blue); }
@@ -151,9 +152,10 @@
     .profile-avatar-large { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; border: 3px solid var(--accent-blue); }
 
     @media (max-width: 992px) {
-      .dashboard-container { flex-direction: column; }
+      .dashboard-container { flex-direction: column; height: auto; overflow: visible; }
       .sidebar { width: 100%; position: relative; height: auto; bottom: auto; border-right: none; border-bottom: 1px solid var(--border-color); padding: 16px; overflow-y: visible; }
-      .main-content { margin-left: 0; padding: 16px; width: 100%; }
+      .main-content { margin-left: 0; padding: 16px; width: 100%; height: auto; overflow: visible; }
+      .table-responsive { max-height: 60vh; flex: none; }
       .auth-wrapper { margin: 20px auto; padding: 25px 20px; width: 90%; }
     }
   </style>
@@ -365,7 +367,7 @@
               </table>
             </div>
 
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 border-top">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-2 pt-2 border-top" style="flex-shrink: 0;">
               <div class="text-muted small" id="infoHalaman">Menampilkan 0 data</div>
               <div class="pagination-container justify-content-end" id="paginationWrapper"></div>
             </div>
